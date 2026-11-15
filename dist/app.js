@@ -35,3 +35,14 @@ function view(v){const isMap=v==='map';document.querySelector('#timeView').hidde
 document.querySelector('#timeTab').onclick=()=>view('time');document.querySelector('#mapTab').onclick=()=>view('map');
 document.querySelector('#share').onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);const toast=document.querySelector('#toast');toast.textContent='Link copied — ready to share';toast.style.display='block';setTimeout(()=>toast.style.display='none',2600)}catch{window.prompt('Copy this share link',url)}};
 if(location.hash==='#map')view('map');
+
+let agendaDay=0;
+const dayNames=['Friday','Saturday','Sunday','Monday','Tuesday'];
+function renderAgenda(){
+ document.querySelector('#dayPicker').innerHTML=days.map((d,i)=>`<button data-day="${i}" class="${i===agendaDay?'active':''}" aria-pressed="${i===agendaDay}"><span>${d.split(' ')[0]}</span><b>${18+i}</b></button>`).join('');
+ const selected=plans.map((p,n)=>({...p,n})).filter(p=>p.day===agendaDay);
+ document.querySelector('#dayAgenda').innerHTML=`<div class="agenda-heading"><h2>${dayNames[agendaDay]}, ${18+agendaDay} Dec</h2><span>${selected.length?selected.length+' plans':'Free day'}</span></div>`+(selected.length?selected.map(p=>`<article class="agenda-card ${p.tbc?'tentative':''}"><div class="agenda-time">${range(p)}${p.tbc?' <span class="status">Tentative</span>':''}</div><button class="agenda-title" data-plan="${p.n}">${p.title}<span aria-hidden="true">↗</span></button><p>${p.venue}</p>${p.title==='Hyper Karting'?'<p class="timing-note">Check start time: standard Tuesday opening is 4pm.</p>':''}${links(p)}</article>`).join(''):'<div class="empty-day"><span>☀</span><h3>A day to wander</h3><p>No plans scheduled. Enjoy Sydney at your own pace.</p></div>')+`<div class="day-stepper"><button ${agendaDay===0?'disabled':''} data-step="-1">← Previous day</button><button ${agendaDay===4?'disabled':''} data-step="1">Next day →</button></div>`;
+}
+document.querySelector('#dayPicker').onclick=e=>{const b=e.target.closest('[data-day]');if(b){agendaDay=+b.dataset.day;renderAgenda()}};
+document.querySelector('#dayAgenda').onclick=e=>{const p=e.target.closest('[data-plan]'),s=e.target.closest('[data-step]');if(p)detail(+p.dataset.plan);if(s){agendaDay+=+s.dataset.step;renderAgenda();document.querySelector('#dayPicker').scrollIntoView({behavior:'smooth',block:'start'})}};
+renderAgenda();
