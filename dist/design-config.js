@@ -5,5 +5,6 @@ window.designs={
  garden:{name:'Garden Party',tag:'Summer plans, in full bloom',title:'Let the good<br>days grow.',desc:'A little room to play, to wander, and to be together.',detail:'Olive, peach & falling pixel petals',colors:['#eef0db','#405934','#cb7d83','#f7d3b5']},
  arcade:{name:'Summer Arcade',tag:'Five days. One very good party.',title:'Press play<br>on Sydney.',desc:'Pick a day. Find your people. Make some little memories.',detail:'Butter yellow, berry & pixel confetti',colors:['#fff0a9','#8d354b','#dd8254','#739079']}
 };
-window.activeDesign=Object.hasOwn(designs,new URLSearchParams(location.search).get('design'))?new URLSearchParams(location.search).get('design'):'picnic';
+designs.xmas={name:'Christmas in Sydney',tag:'A little Christmas, a little Sydney',title:'Merry days,<br>together.',desc:'Good food, good company, and a little Christmas magic by the harbour.',detail:'Evergreen, ivory and warm pixel lights',colors:['#f8f5ed','#204c40','#973e49','#d4b472']};
+window.activeDesign=Object.hasOwn(designs,new URLSearchParams(location.search).get('design'))?new URLSearchParams(location.search).get('design'):'xmas';
 document.documentElement.dataset.design=activeDesign;

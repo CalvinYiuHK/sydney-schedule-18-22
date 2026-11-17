@@ -1,0 +1,72 @@
+html[data-design=xmas]{--bg:#f8f5ed;--panel:#fffdf7;--line:#dfdfd0;--text:#263f35;--muted:#747b6c;--mint:#973e49;--accent:#973e49;--soft:#f2ece0;--paper:#fffdf7;--ink:#263f35;--display:Georgia,serif}
+[data-design=xmas] main{max-width:1360px;padding-top:12px}
+[data-design=xmas] .design-bar{border-bottom:0;margin-bottom:12px;padding-bottom:0;font-size:12px}
+[data-design=xmas] .xmas-wordmark{font-family:Georgia,serif;font-size:21px;color:var(--text);display:flex;gap:12px;align-items:center}
+[data-design=xmas] .xmas-wordmark span{font-size:16px;color:#ae8848}
+[data-design=xmas] .headline{position:relative;background:#204c40;color:#f9f0d9;border-radius:16px;padding:36px 42px 32px;grid-template-columns:minmax(0,1fr) 340px;gap:6px 30px;overflow:hidden}
+[data-design=xmas] .headline::before{content:'';position:absolute;inset:10px;border:1px solid #d0be8b35;border-radius:10px;pointer-events:none}
+[data-design=xmas] h1{color:#fff7e3;font-size:clamp(48px,5vw,72px);letter-spacing:-2.3px;font-weight:400;margin:6px 0 20px;line-height:.99}
+[data-design=xmas] .headline p{color:#d4d9c5;font-size:13px}
+[data-design=xmas] .headline .xmas-kicker{font-size:13px;color:#e4cb91;margin-bottom:12px;letter-spacing:.2px}
+[data-design=xmas] .headline .hero-description{font-size:14px;max-width:400px;color:#cbd5c1;margin-top:14px}
+[data-design=xmas] .headline .sep{color:#a8b9a3}
+[data-design=xmas] #share{background:#efe1bd;color:#294c3d;grid-row:2;border-radius:7px;font-size:12px;position:relative;z-index:1;margin-top:8px}
+[data-design=xmas] .hero-art{width:340px;grid-column:2;grid-row:1/span 2;align-self:center;position:relative;margin-top:5px}
+[data-design=xmas] .hero-art svg{border-radius:0}
+[data-design=xmas] .hero-art canvas{top:0;left:0}
+[data-design=xmas] .art-caption{display:none}
+[data-design=xmas] .motion-toggle{grid-column:2;grid-row:3;justify-self:center;font-size:10px;color:#d8ddc8;border:0;background:transparent;padding:8px 14px;margin-top:0;min-height:36px;text-decoration:underline;text-underline-offset:4px;z-index:1}
+[data-design=xmas] .motion-toggle:hover{background:#ffffff0c}
+[data-design=xmas] .toolbar{margin-top:12px;border:0;border-bottom:1px solid var(--line);padding:12px 0 17px}
+[data-design=xmas] .toolbar nav{border:1px solid var(--line);border-radius:9px;background:transparent;padding:4px}
+[data-design=xmas] .toolbar nav button{border-radius:6px;min-width:145px;color:#6c786b}
+[data-design=xmas] .toolbar nav .active{background:#204c40;color:#fff8e5}
+[data-design=xmas] .toolbar>span{font-size:12px;color:var(--muted)}
+[data-design=xmas] .calendar-scroll{border-radius:10px}
+[data-design=xmas] .calendar .day-head{background:#efeee4}
+[data-design=xmas] .event{background:#e5ebdd;border-left-color:#315c48;border-radius:4px}
+[data-design=xmas] .event.tbc{background:#f1e8d8;border-left-color:#b8904f}
+[data-design=xmas] .event .time{color:#64755c}
+[data-design=xmas] .event .links a{color:#85434b}
+[data-design=xmas] .notes{padding-top:26px}.notes h2{font-size:26px}
+[data-design=xmas] .filters .active{background:#204c40;color:#fff8e5}
+[data-design=xmas] .pin{background:#973e49;color:#fff8e5}
+@media(max-width:760px){
+ [data-design=xmas] main{padding:10px 16px 28px}
+ [data-design=xmas] .design-bar{margin-bottom:8px}.design-bar .xmas-wordmark{font-size:18px}
+ [data-design=xmas] .headline{grid-template-columns:1fr;padding:25px 24px 12px;gap:0;border-radius:13px}
+ [data-design=xmas] .headline::before{inset:8px;border-radius:8px}
+ [data-design=xmas] .headline>div:first-child{grid-row:1;grid-column:1;z-index:1;pointer-events:none}
+ [data-design=xmas] h1{font-size:45px;line-height:.99;letter-spacing:-1.8px;margin:8px 0 15px}
+ [data-design=xmas] .headline .xmas-kicker{font-size:12px;margin:0 0 10px}
+ [data-design=xmas] .headline p{font-size:11px;line-height:1.7}
+ [data-design=xmas] .headline .hero-description{display:none}
+ [data-design=xmas] #share{grid-row:2;grid-column:1;margin:14px 0 0;justify-self:start;font-size:11px;padding:8px 12px}
+ [data-design=xmas] .hero-art{width:240px;grid-column:1;grid-row:3;justify-self:center;margin-top:-6px;max-width:100%;height:135px}
+ [data-design=xmas] .motion-toggle{grid-column:1;grid-row:4;margin-top:0;padding:5px 14px;min-height:32px;font-size:9px}
+ [data-design=xmas] .toolbar{margin-top:8px;position:sticky;top:0;z-index:1001;background:var(--bg);padding:10px 0;margin-bottom:14px}
+ [data-design=xmas] .toolbar nav{width:100%}.toolbar nav button{min-width:0!important}
+ [data-design=xmas] .day-picker{gap:6px}
+ [data-design=xmas] .day-picker button{background:transparent;border:1px solid var(--line);border-radius:7px;min-height:60px}
+ [data-design=xmas] .day-picker .active{background:#204c40;color:#fff8e5;border-color:#204c40}
+ [data-design=xmas] .day-picker .active span{color:#ecebd5}
+ [data-design=xmas] .day-picker span{font-size:10px}
+ [data-design=xmas] .day-picker b{font-size:21px}
+ [data-design=xmas] .agenda-heading{margin:22px 0 12px}
+ [data-design=xmas] .agenda-heading h2{font-size:24px;color:#264b3a}
+ [data-design=xmas] .agenda-card{border:1px solid #dedfd2;border-radius:9px;border-left:1px solid #dedfd2;background:#fffdf7;padding:17px;margin-bottom:12px;box-shadow:none}
+ [data-design=xmas] .agenda-card.tentative{border-left:1px solid #dedfd2}
+ [data-design=xmas] .agenda-time{font-size:12px;color:#6d775d}
+ [data-design=xmas] .agenda-title{font-size:19px;line-height:1.35;padding:8px 0;min-height:44px;font-weight:600}
+ [data-design=xmas] .agenda-title span{font-weight:400;font-size:15px;color:#998b69}
+ [data-design=xmas] .agenda-card p{font-size:13px;color:#747b6c;margin-bottom:14px}
+ [data-design=xmas] .status{font-size:9px;color:#95733b;border-color:#decc9e;background:#f9f0d9}
+ [data-design=xmas] .agenda-card .links a,[data-design=xmas] .place .links a{border:1px solid #e4d8cd;border-radius:6px;background:#f7f0e8;color:#8b3e49;font-size:12px;min-height:44px}
+ [data-design=xmas] .agenda-card .links a:nth-child(2){border-color:#d5ddcd;background:#eef1e6;color:#325540}
+ [data-design=xmas] .day-stepper button{background:transparent;border-radius:6px;font-size:12px;min-height:44px}
+ [data-design=xmas] .notes p{font-size:12px;line-height:1.8}
+ [data-design=xmas] #map{height:300px}
+}
+@media(max-width:355px){[data-design=xmas] .headline{padding:23px 20px 12px}[data-design=xmas] h1{font-size:40px}[data-design=xmas] .hero-art{width:220px;height:124px}[data-design=xmas] .xmas-wordmark{font-size:17px}}
+
+@media(max-width:760px){[data-design=xmas] .hero-art{width:280px;height:158px;margin-top:0}[data-design=xmas] .headline{padding-bottom:18px}}
