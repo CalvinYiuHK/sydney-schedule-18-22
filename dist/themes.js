@@ -12,7 +12,7 @@ import {createFrame,clearFrame,createFx,composite} from './pixelfx/src/core/inde
 import * as butterfly from './pixelfx/src/fx/critters/butterfly.js';
 import * as sun from './pixelfx/src/fx/holy/sunburst.js';
 import * as petals from './pixelfx/src/fx/weather/cherry-blossoms.js';
-import * as christmasCats from './pixelfx/src/fx/critters/christmas-cats.js';
+import * as christmasCats from './pixelfx/src/fx/critters/christmas-cats.js?v=5';
 import * as christmasTree from './pixelfx/src/fx/nature/christmas-tree.js';
 import * as snow from './pixelfx/src/fx/weather/snow.js';
 import * as confetti from './pixelfx/src/fx/ui/confetti.js';
@@ -22,7 +22,7 @@ const gold=['#7d462c','#ad6335','#d18c3e','#eaa846','#f2bb55','#f8d375','#fce6a2
 let effects=[],last=0,elapsed=0,raf,paused=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function reset(){effects=activeDesign==='xmas'?[createFx(christmasTree,{x:160,y:159,light:.45}),createFx(christmasCats,{x:160,y:166,light:0}),createFx(snow,{x:160,y:170,light:.03,palette:['#204c40','#315f4d','#547c60','#789679','#aabd9c','#cccfb2','#ebdfbf','#fff8e9']})]:activeDesign==='picnic'?[createFx(butterfly,{x:165,y:50,palette:warm,light:.04})]:activeDesign==='postcard'?[createFx(sun,{x:265,y:43,palette:gold,light:.04})]:activeDesign==='cafe'?[createFx(sun,{x:263,y:51,palette:gold,rays:5,light:.02})]:activeDesign==='garden'?[createFx(petals,{x:160,y:170,light:0,palette:['#623d46','#9d5666','#c8798c','#e7a2ae','#f4c4ca','#ffdfd7']})]:[createFx(sun,{x:193,y:38,palette:gold,rays:6,light:0})];elapsed=0;last=0;}
-function paint(dt){clearFrame(frame);effects.forEach(f=>{f.update(dt);f.draw(frame,'front')});effects=effects.filter(f=>!f.done());composite(frame,img.data,null);ctx.putImageData(img,0,0)}
+function paint(dt){clearFrame(frame);effects.forEach(f=>f.update(dt));if(activeDesign==='xmas'){effects[1].draw(frame,'back');effects[0].draw(frame,'front');effects[1].draw(frame,'front');effects[2].draw(frame,'front')}else{effects.forEach(f=>f.draw(frame,'front'))};effects=effects.filter(f=>!f.done());composite(frame,img.data,null);ctx.putImageData(img,0,0)}
 function tick(now){if(paused)return;const dt=last?Math.min((now-last)/1000,.05):1/24;last=now;elapsed+=dt;if(elapsed>8&&activeDesign!=='xmas')return;paint(dt);raf=requestAnimationFrame(tick)}
 function play(){cancelAnimationFrame(raf);reset();if(reduced.matches){effects.forEach(f=>f.update(1));paint(0);return}raf=requestAnimationFrame(tick)}
 if(activeDesign==='arcade'){const scene=document.querySelector('.hero-art');scene.removeAttribute('aria-hidden');scene.setAttribute('role','button');scene.setAttribute('tabindex','0');scene.setAttribute('aria-label','Play a small confetti celebration');const celebrate=()=>{if(reduced.matches)return;cancelAnimationFrame(raf);reset();effects.push(createFx(confetti,{x:160,y:170,light:.02,palette:['#a64249','#d47c45','#e8b94f','#708449','#5d8792','#b77c83','#edb7a2']}));raf=requestAnimationFrame(tick)};scene.onclick=celebrate;scene.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();celebrate()}}}

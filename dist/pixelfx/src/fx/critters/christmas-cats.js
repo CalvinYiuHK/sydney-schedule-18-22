@@ -1,5 +1,5 @@
 import {hex,TAU,fit} from '../../core/index.js';
-export const meta={name:'Christmas cats',desc:'A round blue-and-white British Shorthair and a black-and-white tuxedo scamper round each other, tails lifted, paws cycling and bodies bounding.',tags:['cat','pet','christmas','running','loop'],size:[320,72],origin:[160,50],duration:8,loop:true,fps:24,bg:'dark',options:{palette:['#263336','#687d93','#9baec0','#f6efe0','#dab879'],seed:2}};
+export const meta={name:'Christmas cats',desc:'A round blue-and-white British Shorthair and a black-and-white tuxedo scamper round each other, tails lifted, paws cycling and bodies bounding.',tags:['cat','pet','christmas','running','loop'],size:[320,72],origin:[160,50],duration:8,loop:true,fps:24,bg:'dark',options:{palette:['#263336','#7b858c','#a6adb0','#f6efe0','#dab879'],seed:2}};
 function cat(p,x,y,dir,breed,phase,C){
  const run=Math.floor(phase*8)%4,bob=run%2?-1:0; y+=bob;
  const ink=breed?hex('#1c2428'):C[1],lit=breed?hex('#435853'):C[2],white=C[3],shadow=C[0];
@@ -16,4 +16,7 @@ function cat(p,x,y,dir,breed,phase,C){
  r(6,-9,6,4,white);r(5,-7,4,4,white);if(!breed)r(9,-12,3,5,white);else r(8,-11,2,5,white);
  r(9,-11,1,1,C[4]);r(10,-11,1,1,shadow);r(12,-9,1,1,hex('#b98079'));line(11,-7,13,-7,white);
 }
-export function draw(p,t,o){const C=fit(o.palette,5),a=TAU*t/8;const xa=-102*Math.cos(a),xb=103*Math.cos(a+.7);const da=Math.sin(a)>=0?1:-1,db=Math.sin(a+.7)>=0?-1:1;cat(p,xa,-3,da,0,t+.3,C);cat(p,xb,9,db,1,t+1.4,C);}
+function runners(p,t,o,back){const C=fit(o.palette,5),a=TAU*t/8;const positions=[{phase:a,breed:0,step:t+.3},{phase:a-.8,breed:1,step:t+.85}];
+ for(const q of positions){const x=-102*Math.cos(q.phase),y=-3+7*Math.sin(q.phase);if((y < -3)!==back)continue;const dir=Math.sin(q.phase)>=0?1:-1;cat(p,x,y,dir,q.breed,q.step,C);}}
+export function drawBack(p,t,o){runners(p,t,o,true)}
+export function draw(p,t,o){runners(p,t,o,false)}
