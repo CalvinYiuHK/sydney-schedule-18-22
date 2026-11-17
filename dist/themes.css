@@ -1,0 +1,81 @@
+:root{color-scheme:light;--bg:#fff5df;--panel:#fffaf0;--line:#dac6a7;--text:#48372a;--muted:#79654e;--mint:#a23c3c;--accent:#a23c3c;--soft:#f4e1bc;--paper:#fffaf0;--ink:#48372a;--display:Georgia,serif}
+html[data-design=postcard]{--bg:#f5e8cc;--panel:#fffaf0;--line:#d5c5a5;--text:#2a4c61;--muted:#5f706e;--mint:#315f80;--accent:#315f80;--soft:#e3e9de;--paper:#fffaf0;--ink:#2a4c61;--display:Georgia,serif}
+html[data-design=cafe]{--bg:#ead7b0;--panel:#fffbef;--line:#cbb38b;--text:#54382b;--muted:#7d6650;--mint:#63432e;--accent:#63432e;--soft:#ede2c7;--paper:#fffbef;--ink:#54382b;--display:Georgia,serif}
+html[data-design=garden]{--bg:#eef0db;--panel:#faf9ed;--line:#c9d0b2;--text:#405934;--muted:#6c7658;--mint:#49623c;--accent:#49623c;--soft:#e1e6cb;--paper:#faf9ed;--ink:#405934;--display:Georgia,serif}
+html[data-design=arcade]{--bg:#fff0a9;--panel:#fff8d9;--line:#d3ac76;--text:#753047;--muted:#80594c;--mint:#8d354b;--accent:#8d354b;--soft:#f6d6a4;--paper:#fff8d9;--ink:#753047;--display:'Courier New',monospace}
+body{background:var(--bg);color:var(--text)}main{padding-top:16px;max-width:1400px}button{color:var(--text)}button:hover{background:var(--soft)}a{color:var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible{outline-color:var(--accent)}
+.design-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:26px;font-size:12px}.design-bar>a{text-decoration:none;color:var(--muted);padding:10px 0}.design-bar label{display:flex;align-items:center;gap:10px;color:var(--muted)}select{font:inherit;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:9px 28px 9px 10px;min-height:44px;max-width:195px}
+header>.eyebrow{text-transform:none;letter-spacing:.4px;font-size:13px;font-weight:500;color:var(--accent)}
+.headline{display:grid;grid-template-columns:1fr 320px;column-gap:50px;row-gap:8px;align-items:center;padding:10px 0 26px}
+h1{font-family:var(--display);font-size:clamp(44px,5vw,68px);color:var(--ink);line-height:1.02;letter-spacing:-2px;margin:10px 0 20px;font-weight:400}h1 span{color:inherit}.headline p{font-size:13px;margin:0 0 12px;color:var(--muted)}.headline .hero-description{font-size:15px;line-height:1.6;max-width:470px}.sep{color:var(--muted)}#share{grid-column:1;grid-row:2;justify-self:start;background:var(--accent);color:var(--paper);min-height:44px;margin:0;font-size:12px;border-radius:30px;padding:11px 20px}.hero-art{grid-column:2;grid-row:1/span 2;position:relative;width:320px;align-self:center}.hero-art svg{display:block;width:100%;height:auto}.hero-art canvas{position:absolute;inset:0;width:100%;height:auto;image-rendering:pixelated;pointer-events:none}.art-caption{display:block;text-align:center;font:italic 12px Georgia,serif;margin:10px 0 0;color:var(--muted)}
+.toolbar{background:var(--bg);border-color:var(--line);padding:16px 0}.toolbar nav{background:var(--soft);border:0;border-radius:30px;padding:5px}.toolbar nav button{border-radius:25px;color:var(--muted);min-height:44px}.toolbar nav .active{background:var(--accent);color:var(--paper)}.toolbar>span{color:var(--muted)}
+.calendar-scroll{background:var(--paper);border-color:var(--line)}.calendar .day-head{border-color:var(--line);background:var(--soft);color:var(--muted)}.day-head b{color:var(--text)}.day-col,.day-col:nth-child(odd){background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 89px,var(--line) 89px,var(--line) 90px);border-color:var(--line)}.hour{color:var(--muted)}
+.event{background:var(--soft);border-color:var(--line);border-left-color:var(--accent);color:var(--text)}.event:hover{background:var(--bg);box-shadow:0 2px 8px #58361918}.event.tbc{background:#f1e5c9;border-color:#d2b985;border-left-color:#9c7535}.event .time,.event .venue,.event .links a,.event.tbc .links a{color:var(--muted)}.event .links a{color:var(--accent)}.free{color:var(--muted)}.free small{color:var(--muted)}
+.notes{border-color:var(--line)}.notes .eyebrow{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400}.notes h2{color:var(--text);font-family:var(--display)}.notes strong{color:var(--text)}footer{border-color:var(--line);color:var(--text);flex-wrap:wrap}footer>a{font-size:10px;color:var(--muted)}
+.filters .active{background:var(--accent);color:var(--paper)}.filters button{border-radius:24px}.map-wrap{background:var(--paper);border-color:var(--line)}.map-caption{color:var(--muted)}.place{background:var(--paper);border-color:var(--line)}.place .stamp{color:var(--accent)}.place .links a,.links a{color:var(--accent)}.pin{background:var(--accent);color:var(--paper);border-color:var(--paper)}.leaflet-popup-content{color:var(--text)}.leaflet-popup-content p{color:var(--muted)}.leaflet-popup-content a{color:var(--accent)}dialog{background:var(--paper);border-color:var(--line);color:var(--text)}dialog::backdrop{background:#3e302b99}#toast{background:var(--accent);color:var(--paper)}
+/* Picnic: a checked tablecloth, paper labels and soft butter cards. */
+[data-design=picnic] header{border-top:7px solid #bc6a57;padding-top:20px}
+[data-design=picnic] .hero-art{border:8px solid #fff9e9;box-shadow:3px 5px 0 #d9c3a0;transform:rotate(2deg)}
+[data-design=picnic] .hero-art::before{content:'';position:absolute;top:-16px;left:37%;width:75px;height:22px;background:#d9b979ad;transform:rotate(-7deg);z-index:1}
+[data-design=picnic] .day-picker{background:repeating-linear-gradient(90deg,#b2484314 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,#b2484314 0 14px,transparent 14px 28px);padding:10px;border-radius:0}
+[data-design=picnic] .agenda-card{border-radius:2px;box-shadow:2px 3px 0 #e1d0ac}
+/* Postcard: a framed harbour view, postal stamp and blue ink. */
+[data-design=postcard] header{border:1px solid var(--line);padding:22px 24px 0;background:#fff8e9}
+[data-design=postcard] .hero-art{border:7px solid #fffdf4;box-shadow:0 3px 10px #775b3920;transform:rotate(-2deg)}
+[data-design=postcard] .hero-art::after{content:'Sydney\A December 2026';white-space:pre;text-align:center;line-height:1.5;position:absolute;right:-12px;top:-28px;border:2px dotted #315f80;border-radius:50%;padding:12px 6px;color:#315f80;font-size:10px;transform:rotate(10deg);background:#fff5e3dd}
+[data-design=postcard] .toolbar{margin:0 -24px;background:#fff8e9;padding-left:24px;padding-right:24px}
+[data-design=postcard] .agenda-card{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:0;box-shadow:none}
+[data-design=postcard] .agenda-card:nth-of-type(even){border-left-color:#cd805b}
+/* Café: a narrow receipt, perforations and coffee stains. */
+[data-design=cafe] main{max-width:1180px}
+[data-design=cafe] header{border-bottom:2px dashed #a4875b}
+[data-design=cafe] header>.eyebrow{font:14px 'Courier New',monospace}
+[data-design=cafe] h1{font-weight:bold;letter-spacing:-2.5px}
+[data-design=cafe] .hero-art{border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 8px #fff6dd}.hero-art svg{border-radius:inherit}
+[data-design=cafe] .art-caption{font:11px 'Courier New',monospace;padding-bottom:12px}
+[data-design=cafe] .toolbar nav{background:transparent;border:1px dashed var(--line);border-radius:0}
+[data-design=cafe] .toolbar nav button{border-radius:0}
+[data-design=cafe] .agenda-card{border:0;border-bottom:2px dashed var(--line);border-radius:0;box-shadow:none;padding:20px 18px;background:var(--paper);margin:0}
+[data-design=cafe] .agenda-time,[data-design=cafe] .status,[data-design=cafe] .agenda-heading>span{font-family:'Courier New',monospace}
+[data-design=cafe] .agenda-title{font-family:Georgia,serif;font-size:22px;font-weight:400}
+[data-design=cafe] .day-picker button{border-radius:0}
+/* Garden: a soft arch, petal pink and stems down the timeline. */
+[data-design=garden] header{text-align:center;padding-top:10px}
+[data-design=garden] .headline>div:first-child{padding-left:24px}
+[data-design=garden] .hero-art{border-radius:160px 160px 12px 12px;overflow:hidden;border:1px solid #b8c499;padding-top:20px;background:#dce3bb}
+[data-design=garden] .hero-art canvas{top:20px}
+[data-design=garden] .art-caption{padding-bottom:10px}
+[data-design=garden] h1{font-style:italic}
+[data-design=garden] #share{justify-self:center}
+[data-design=garden] .agenda-card{border-radius:24px 6px 24px 6px;border:1px solid var(--line);border-left:4px solid #93a174}
+[data-design=garden] .agenda-card:nth-of-type(even){border-left-color:#cb7d83}
+/* Arcade: sunny cartridge labels and chunky, raspberry outlines. */
+[data-design=arcade]{font-synthesis:none}
+[data-design=arcade] h1{font-size:clamp(36px,4.3vw,60px);font-weight:900;line-height:1.04;letter-spacing:-3px}
+[data-design=arcade] .hero-art{border:3px solid var(--accent);box-shadow:6px 6px 0 var(--accent);cursor:pointer}
+[data-design=arcade] .art-caption{font:11px 'Courier New',monospace;padding-bottom:8px}
+[data-design=arcade] .toolbar nav,[data-design=arcade] .toolbar nav button,[data-design=arcade] button,[data-design=arcade] select{border-radius:0}
+[data-design=arcade] .toolbar nav{border:2px solid var(--accent);background:var(--paper)}
+[data-design=arcade] .agenda-card{border:2px solid var(--accent);border-radius:0;box-shadow:4px 4px 0 #dca466;margin-bottom:18px}
+[data-design=arcade] .agenda-heading h2{font:700 22px 'Courier New',monospace}
+@media(max-width:760px){
+ main{padding:12px 16px 24px}.design-bar{font-size:11px;margin-bottom:20px;padding-bottom:10px}.design-bar label{font-size:0;gap:0}select{font-size:12px;max-width:180px;padding-right:18px}
+ header>.eyebrow{font-size:12px;letter-spacing:0;text-align:left}
+ .headline{grid-template-columns:minmax(0,1fr) 115px;gap:12px 8px;padding:7px 0 20px}
+ h1{font-size:35px;letter-spacing:-1.5px;line-height:1.05;margin:8px 0 12px}.headline p{font-size:11px;line-height:1.6;margin:0}.headline .hero-description{display:none}.sep{padding:0 3px}
+ .hero-art{width:115px;grid-row:1/span 2}.art-caption{display:none}#share{font-size:11px;padding:9px 14px;margin:0;min-height:44px;grid-row:2}
+ .toolbar{top:0;background:var(--bg);padding:9px 0;margin-bottom:14px;z-index:1001}.toolbar nav{padding:4px}.toolbar nav button{font-size:13px;min-height:44px}
+ .day-picker{gap:6px}.day-picker button{background:var(--paper);color:var(--text);border-color:var(--line);border-radius:10px;min-height:62px}.day-picker span{color:var(--muted)}.day-picker .active{background:var(--accent);color:var(--paper);border-color:var(--accent)}.day-picker .active span{color:var(--paper)}
+ .agenda-heading{margin-top:22px}.agenda-heading h2{font-family:var(--display);font-size:24px}.agenda-heading>span{color:var(--muted)}
+ .agenda-card{background:var(--paper);border-color:var(--line);border-left-color:var(--accent);color:var(--text)}.agenda-card.tentative{border-left-color:#ad8140}.agenda-time{color:var(--accent)}.status{color:#85612c;border-color:#c7ae7d;background:#f8edcd}.agenda-title{color:var(--text)}.agenda-title span{color:var(--muted)}.agenda-title:hover{color:var(--accent)}.agenda-card p{color:var(--muted)}.agenda-card .timing-note{color:#8e5e31}
+ .agenda-card .links a,.place .links a{background:var(--soft);color:var(--accent);border-color:var(--line);border-radius:6px;font-size:13px;min-height:44px}
+ .empty-day{background:var(--paper);border-color:var(--line)}.empty-day>span{color:#b38732}
+ .place button{color:var(--text)}.leaflet-popup-content .links a{color:var(--accent)}
+ [data-design=picnic] header{padding-top:12px;border-top-width:5px}[data-design=picnic] .hero-art{border-width:4px;transform:rotate(3deg)}[data-design=picnic] .hero-art::before{width:40px;height:13px;top:-9px}
+ [data-design=postcard] header{padding:14px 13px 0}[data-design=postcard] .headline{grid-template-columns:minmax(0,1fr) 100px;gap:8px}[data-design=postcard] .hero-art{width:100px;border-width:4px}[data-design=postcard] h1{font-size:31px}[data-design=postcard] .hero-art::after{font-size:7px;padding:7px 2px;top:-28px;right:-7px}[data-design=postcard] .toolbar{margin:0 -13px 14px;padding:9px 13px;background:#fff8e9}
+ [data-design=cafe] .headline{grid-template-columns:minmax(0,1fr) 100px}[data-design=cafe] .hero-art{width:100px;border-radius:50%}[data-design=cafe] h1{font-size:33px;letter-spacing:-1.5px}[data-design=cafe] .day-picker{border-top:2px dashed var(--line);padding-top:12px}[data-design=cafe] .agenda-heading{border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:0}[data-design=cafe] .agenda-card .links a{background:transparent;border-style:dashed;border-radius:0}
+ [data-design=garden] .headline>div:first-child{padding-left:0;text-align:left}[data-design=garden] .hero-art{width:115px;padding-top:10px;border-radius:60px 60px 8px 8px}[data-design=garden] .hero-art canvas{top:10px}[data-design=garden] #share{justify-self:start}[data-design=garden] .day-picker button{border-radius:24px 24px 7px 7px}[data-design=garden] .agenda-card .links a{border-radius:20px;background:#e9edd9}
+ [data-design=arcade] h1{font-size:30px;letter-spacing:-1.8px}[data-design=arcade] .hero-art{width:110px;border-width:2px;box-shadow:4px 4px 0 var(--accent)}[data-design=arcade] .day-picker button{border:2px solid var(--accent);border-radius:0}[data-design=arcade] .day-picker .active{box-shadow:3px 3px 0 #dca466}[data-design=arcade] .agenda-card .links a{border:1px solid var(--accent);border-radius:0;background:#f9e8ad}[data-design=arcade] header>.eyebrow{font-family:'Courier New',monospace;font-size:11px;font-weight:bold}
+}
+@media(max-width:355px){h1{font-size:30px}.headline{grid-template-columns:minmax(0,1fr) 92px}.hero-art{width:92px}[data-design=postcard] .headline,[data-design=cafe] .headline{grid-template-columns:minmax(0,1fr) 85px}[data-design=postcard] .hero-art,[data-design=cafe] .hero-art{width:85px}[data-design=postcard] h1,[data-design=cafe] h1{font-size:27px}[data-design=garden] .hero-art{width:90px}[data-design=arcade] h1{font-size:27px}[data-design=arcade] .hero-art{width:88px}}
+@media(max-width:760px){[data-design=arcade] .art-caption{display:block;font-size:8px;padding:6px 2px;margin:0;line-height:1.3}}
