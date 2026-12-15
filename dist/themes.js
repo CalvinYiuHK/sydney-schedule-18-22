@@ -30,7 +30,7 @@ document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(paus
 reduced.addEventListener('change',play);play();
 
 if(activeDesign==='xmas'){
- document.querySelector('.design-bar').innerHTML='<a class="xmas-wordmark" href="./">Sydney, together<span aria-hidden="true">✦</span></a><a href="designs.html">Other looks</a>';
+ document.querySelector('.design-bar').innerHTML='<a class="xmas-wordmark" href="./">Sydney, together<span aria-hidden="true">✦</span></a>';
  document.querySelector('header>.eyebrow').hidden=true;
  document.querySelector('.headline>div:first-child').insertAdjacentHTML('afterbegin','<p class="xmas-kicker">Christmas in Sydney</p>');
 }

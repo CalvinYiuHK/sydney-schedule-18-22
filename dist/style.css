@@ -6,7 +6,7 @@
  #share{margin-bottom:16px;min-height:44px}
  .toolbar{position:sticky;top:0;z-index:1001;background:var(--bg);padding:10px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}
  nav{width:100%}nav button{flex:1;min-height:44px;font-size:14px}
- #timeView>.calendar-scroll,#timeView>.hint{display:none}.phone-schedule{display:block}
+ .calendar-scroll{-webkit-overflow-scrolling:touch}.calendar{grid-template-columns:45px repeat(5,190px);min-width:995px}
  .day-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;scroll-margin-top:80px}
  .day-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:6px 2px;background:var(--panel);border-radius:10px}
  .day-picker span{font-size:11px;color:var(--muted)}.day-picker b{font-size:22px;line-height:1.2;font-weight:600}.day-picker .active{background:var(--mint);color:#18372c;border-color:var(--mint)}.day-picker .active span{color:#355e4b}
@@ -26,3 +26,4 @@
  .notes{margin-top:24px;padding-top:24px}.notes p{font-size:13px;line-height:1.7}dialog{padding:26px 22px;max-height:85svh;overflow-y:auto}#close{min-height:44px;min-width:44px}dialog .links{display:grid;grid-template-columns:1fr}dialog .links a{padding:12px;border:1px solid var(--line);border-radius:6px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.alts{border-top:1px solid var(--line);padding:26px 0 18px;margin-top:20px}.alts-head{margin-bottom:14px}.alts-head h2{font:24px/1.2 var(--display,Georgia,serif);color:var(--text);margin:6px 0 0}.alt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.alt-grid .place{margin-bottom:0;display:flex;flex-direction:column}.alt-grid .place .links{margin-top:auto}@media(max-width:760px){.alt-grid{grid-template-columns:1fr}}
